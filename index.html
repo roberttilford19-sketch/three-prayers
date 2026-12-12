@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Three Prayers — Quran Alone</title>
-<meta name="theme-color" content="#5f93c9">
+<meta name="theme-color" content="#f9ecc9">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Three Prayers">
@@ -15,7 +15,11 @@
 <style>
   :root{--ink:#1d2733;--paper:#fbf7ee;--sand:#e8dcc3;--sky1:#7fb2e0;--sky2:#f6cf87;--accent:#8a5a1e}
   *{box-sizing:border-box} body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);font-size:19px;line-height:1.55}
-  header.sky{background:linear-gradient(180deg,#5f93c9 0%,#a8c6e4 42%,#f2c979 78%,#e9b36a 100%);color:#fff;padding:1.2rem 1rem 1rem;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+  header.sky{background:linear-gradient(180deg,#fdf8ec 0%,#f9ecc9 55%,#f3ddab 100%);color:#191408;padding:1.2rem 1rem 1rem}
+  header.sky.night{background:linear-gradient(180deg,#0b1420 0%,#132539 55%,#1b3350 100%);color:#f5ead0;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  header.sky.night nav.tabs button{border-color:rgba(245,234,208,.55);background:rgba(255,255,255,.07);color:#f5ead0}
+  header.sky.night nav.tabs button[aria-current]{background:#f5ead0;color:#132539}
+  header.sky.night #arc #path{border-top-color:rgba(245,234,208,.55)}
   header.sky .brand{display:flex;justify-content:space-between;align-items:flex-start}
   header.sky h1{font-weight:500;font-size:2rem;margin:0;line-height:1.05}
   header.sky .qa{letter-spacing:.18em;text-align:right;font-size:.85rem}
@@ -23,7 +27,7 @@
   #clock{text-align:center;font-size:4.2rem;line-height:1;margin:.2rem 0 .4rem}
   header.sky .tag{text-align:center;max-width:34rem;margin:0 auto;font-size:1.05rem}
   nav.tabs{display:flex;gap:.4rem;justify-content:center;margin:1rem .5rem 0;flex-wrap:wrap}
-  nav.tabs button{font:inherit;font-size:1rem;letter-spacing:.08em;padding:.55rem 1rem;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.18);color:#fff;border-radius:.4rem;cursor:pointer;text-shadow:none}
+  nav.tabs button{font:inherit;font-size:1rem;letter-spacing:.08em;padding:.55rem 1rem;border:1px solid rgba(25,20,8,.55);background:rgba(255,255,255,.45);color:#191408;border-radius:.4rem;cursor:pointer;text-shadow:none}
   nav.tabs button[aria-current]{background:#fff;color:var(--ink);font-weight:bold}
   nav.sub{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;padding:.7rem .5rem;background:#fff8ea;border-bottom:1px solid var(--sand)}
   nav.sub button{font:inherit;background:none;border:none;letter-spacing:.12em;font-size:.92rem;color:var(--ink);cursor:pointer;padding:.2rem .1rem}
@@ -37,7 +41,7 @@
   .verse{display:none;margin-top:.6rem;border-left:4px solid var(--accent);background:#fffdf6;padding:.7rem .9rem;font-size:1.02rem}
   .verse.show{display:block}.verse .ref{font-weight:bold}
   #arc{position:relative;height:3.2rem;max-width:34rem;margin:.4rem auto 0}
-  #arc #path{position:absolute;left:0;right:0;top:0;height:3rem;border-top:3px dotted rgba(255,255,255,.8);border-radius:50%/100% 100% 0 0}
+  #arc #path{position:absolute;left:0;right:0;top:0;height:3rem;border-top:3px dotted rgba(25,20,8,.5);border-radius:50%/100% 100% 0 0}
   #arc #sun{position:absolute;font-size:1.6rem;transform:translate(-50%,-50%);text-shadow:0 0 8px rgba(255,220,120,.9)}
   footer{max-width:44rem;margin:1rem auto 3rem;padding:0 1rem;color:#7a6a4f;font-size:.95rem}
 </style>
@@ -239,6 +243,9 @@ function tick(){
   const st=solarTimes(d, LOC.lat, LOC.lon);
   const timesEl=document.getElementById('times'), phaseEl=document.getElementById('phase'), sun=document.getElementById('sun');
   if(st.sunrise&&st.sunset){
+    const hdr=document.querySelector('header.sky'); const isNight = d.getTime()<st.sunrise.getTime() || d.getTime()>=st.sunset.getTime();
+    if(hdr) hdr.classList.toggle('night', isNight);
+    const tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.setAttribute('content', isNight?'#0b1420':'#f9ecc9');
     const midday=st.solarNoon;
     timesEl.textContent='In '+LOC.name+' today — Dawn breaks '+fmt(st.firstLight)+' · Sunrise '+fmt(st.sunrise)+' · Sun at its height '+fmt(midday)+' · Sunset '+fmt(st.sunset);
     document.getElementById('t-dawn').textContent=fmt(st.firstLight);
